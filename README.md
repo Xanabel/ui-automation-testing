@@ -2,17 +2,16 @@
 
 ## Описание проекта
 
-Итоговый учебный проект по автоматизации тестирования
-веб-приложений и мобильных Android-приложений.
+Итоговый учебный проект по автоматизации тестирования веб-приложений и мобильных Android-приложений.
 
-В рамках проекта реализовано 10 автоматизированных
-тестовых сценариев с использованием Java, Selenium,
-Appium и TestNG.
+В рамках проекта реализовано 10 автоматизированных тестовых сценариев с использованием Java, Selenium WebDriver, Appium и TestNG.
+
+Проект включает веб-автотесты для интернет-магазина Books to Scrape и мобильные автотесты для Android-приложения Wikipedia.
 
 ## Объекты тестирования
 
-- Web: https://books.toscrape.com/
-- Mobile: Wikipedia для Android (org.wikipedia).
+- **Web:** https://books.toscrape.com/
+- **Mobile:** Wikipedia для Android (`org.wikipedia`).
 
 ## Используемые технологии
 
@@ -28,6 +27,7 @@ Appium и TestNG.
 | UiAutomator2 | 8.7.3 |
 | Node.js | 24.15.0 |
 | Android SDK | API 37 |
+| Maven Compiler Plugin | 3.13.0 |
 | Maven Surefire Plugin | 3.5.2 |
 | IntelliJ IDEA | 2025.2.1 |
 
@@ -39,43 +39,44 @@ Appium и TestNG.
 
 - Разделение тестов и логики взаимодействия с интерфейсом.
 - Отдельные классы для веб-страниц и мобильных экранов.
-- Базовые классы для инициализации и завершения
-  работы драйверов.
+- Базовые классы для инициализации и завершения работы драйверов.
 - Использование явных ожиданий WebDriverWait.
 - Хранение параметров в config.properties.
 - Использование проверок TestNG Assert.
-- Отдельные TestNG XML-файлы для запуска тестовых наборов.
+- Отдельные TestNG XML-файлы для запуска веб- и мобильных тестовых наборов.
 
 ## Структура проекта
 
-    ui-automation-testing/
-    ├── src/
-    │   └── test/
-    │       ├── java/
-    │       │   ├── pages/
-    │       │   │   ├── web/
-    │       │   │   │   ├── BookPage.java
-    │       │   │   │   └── CatalogPage.java
-    │       │   │   └── mobile/
-    │       │   │       ├── HomePage.java
-    │       │   │       ├── SearchPage.java
-    │       │   │       └── ArticlePage.java
-    │       │   ├── tests/
-    │       │   │   ├── web/
-    │       │   │   │   ├── BaseWebTest.java
-    │       │   │   │   └── CatalogTest.java
-    │       │   │   └── mobile/
-    │       │   │       ├── BaseMobileTest.java
-    │       │   │       └── WikipediaTest.java
-    │       │   └── utils/
-    │       │       └── ConfigReader.java
-    │       └── resources/
-    │           ├── config.properties
-    │           ├── testng-web.xml
-    │           └── testng-mobile.xml
-    ├── pom.xml
-    ├── .gitignore
-    └── README.md
+```text
+ui-automation-testing/
+├── src/
+│   └── test/
+│       ├── java/
+│       │   ├── pages/
+│       │   │   ├── web/
+│       │   │   │   ├── BookPage.java
+│       │   │   │   └── CatalogPage.java
+│       │   │   └── mobile/
+│       │   │       ├── HomePage.java
+│       │   │       ├── SearchPage.java
+│       │   │       └── ArticlePage.java
+│       │   ├── tests/
+│       │   │   ├── web/
+│       │   │   │   ├── BaseWebTest.java
+│       │   │   │   └── CatalogTest.java
+│       │   │   └── mobile/
+│       │   │       ├── BaseMobileTest.java
+│       │   │       └── WikipediaTest.java
+│       │   └── utils/
+│       │       └── ConfigReader.java
+│       └── resources/
+│           ├── config.properties
+│           ├── testng-web.xml
+│           └── testng-mobile.xml
+├── pom.xml
+├── .gitignore
+└── README.md
+```
 
 ## Тестовые сценарии
 
@@ -85,7 +86,7 @@ Appium и TestNG.
 |---|---|---|
 | WEB-01 | Проверка главной страницы каталога | PASSED |
 | WEB-02 | Переход в категорию Travel | PASSED |
-| WEB-03 | Открытие книги и проверка названия | PASSED |
+| WEB-03 | Открытие карточки книги и проверка названия | PASSED |
 | WEB-04 | Проверка цены и наличия книги | PASSED |
 | WEB-05 | Проверка пагинации каталога | PASSED |
 | WEB-06 | Возврат на главную страницу | PASSED |
@@ -94,139 +95,208 @@ Appium и TestNG.
 
 | ID | Тестовый сценарий | Статус |
 |---|---|---|
-| MOB-01 | Проверка запуска Wikipedia | PASSED |
+| MOB-01 | Проверка запуска приложения Wikipedia | PASSED |
 | MOB-02 | Поиск статьи Java | PASSED |
 | MOB-03 | Открытие статьи и проверка заголовка | PASSED |
 | MOB-04 | Очистка поискового запроса | PASSED |
 
+### Подробное описание мобильных сценариев
+
+- **MOB-01:** проверка того, что приложение Wikipedia запущено и его пакет соответствует ожидаемому `org.wikipedia`.
+- **MOB-02:** поиск статьи Java и проверка наличия результата и правильности поискового запроса.
+- **MOB-03:** открытие статьи Java (programming language), проверка заголовка и наличия кнопки поиска внутри статьи.
+- **MOB-04:** очистка поискового поля и проверка отсутствия текста в нём.
+
 ## Требования к окружению
 
-Для запуска веб-тестов:
+### Для запуска веб-тестов
+
+Необходимы:
 
 - Java JDK 17.
-- Apache Maven.
+- Apache Maven 3.9.16.
 - Google Chrome.
 - Подключение к интернету.
 
-Для запуска мобильных тестов дополнительно необходимы:
+### Для запуска мобильных тестов
+
+Дополнительно необходимы:
 
 - Node.js и npm.
 - Appium Server.
 - Драйвер UiAutomator2.
-- Android Studio и Android SDK.
-- Запущенный Android Emulator.
+- Android Studio.
+- Android SDK.
+- Android SDK Platform Tools.
+- Android Emulator или реальное Android-устройство.
 - Установленное приложение Wikipedia.
 
 ## Подготовка мобильного окружения
 
-### 1. Установить Appium
+### 1. Установка Appium
 
-    npm install -g appium@3.9.1
+Установить Appium через npm:
 
-### 2. Установить драйвер UiAutomator2
+```powershell
+npm install -g appium@3.9.1
+```
 
-    appium driver install uiautomator2@8.7.3
+### 2. Установка драйвера UiAutomator2
 
-### 3. Проверить окружение
+```powershell
+appium driver install uiautomator2@8.7.3
+```
 
-    appium driver doctor uiautomator2
+### 3. Проверка окружения Appium
 
-### 4. Настроить Android SDK
+```powershell
+appium driver doctor uiautomator2
+```
 
-Установить Android Studio, Android SDK,
-Platform Tools и Android Emulator.
+### 4. Настройка Android SDK
 
-Настроить переменные окружения JAVA_HOME,
-ANDROID_HOME и добавить platform-tools
-в переменную PATH.
+Установить Android Studio, Android SDK, Platform Tools и Android Emulator.
 
-Создать и запустить виртуальное устройство Android.
+Настроить переменные окружения:
 
-### 5. Проверить подключение эмулятора
+- JAVA_HOME
+- ANDROID_HOME
 
-    adb devices
+Добавить папку `platform-tools` в системную переменную PATH.
 
-### 6. Установить Wikipedia
+Создать и запустить виртуальное устройство Android через Android Studio.
+
+### 5. Проверка подключения эмулятора
+
+Выполнить команду:
+
+```powershell
+adb devices
+```
+
+Эмулятор должен отображаться в списке подключённых устройств со статусом `device`.
+
+Пример:
+
+```text
+List of devices attached
+emulator-5554   device
+```
+
+### 6. Установка приложения Wikipedia
 
 Официальные APK-файлы Wikipedia доступны по адресу:
 
 https://releases.wikimedia.org/mobile/android/wikipedia/stable/
 
 В проекте использовался APK:
-wikipedia-50624-r-2026-12-11.apk.
+
+`wikipedia-50624-r-2026-12-11.apk`
 
 Установить скачанный APK:
 
-    adb install --no-streaming "путь_к_файлу.apk"
+```powershell
+adb install --no-streaming "путь_к_файлу.apk"
+```
 
-Запустить Wikipedia вручную, пройти приветственные
-экраны, выбрать английский язык и закрыть
-необязательные всплывающие окна.
+После установки необходимо:
 
-### 7. Запустить Appium Server
+1. Запустить Wikipedia вручную.
+2. Пройти первоначальные приветственные экраны.
+3. Выбрать английский язык.
+4. Закрыть необязательные всплывающие окна.
 
-    appium --address 127.0.0.1
+### 7. Запуск Appium Server
 
-Во время выполнения мобильных тестов сервер Appium
-и эмулятор должны оставаться запущенными.
+В отдельном окне PowerShell выполнить:
 
-## Конфигурация
+```powershell
+appium --address 127.0.0.1
+```
 
-Файл настроек:
+Во время выполнения мобильных тестов Appium Server и Android Emulator должны оставаться запущенными.
 
-    src/test/resources/config.properties
+## Конфигурация проекта
 
-Содержимое:
+Основные настройки хранятся в файле:
 
-    base.url=https://books.toscrape.com/
-    browser=chrome
-    timeout=10
+`src/test/resources/config.properties`
 
-    appium.url=http://127.0.0.1:4723/
-    android.deviceName=Medium Phone API 37.0
-    android.udid=emulator-5554
-    android.appPackage=org.wikipedia
-    mobile.timeout=30
+Содержимое файла:
 
-При использовании другого Android-устройства
-необходимо изменить android.deviceName и android.udid.
+```properties
+# Web settings
+base.url=https://books.toscrape.com/
+browser=chrome
+timeout=10
 
-Идентификатор устройства можно получить командой:
+# Mobile settings
+appium.url=http://127.0.0.1:4723/
+android.deviceName=Medium Phone API 37.0
+android.udid=emulator-5554
+android.appPackage=org.wikipedia
+mobile.timeout=30
+```
 
-    adb devices
+При использовании другого Android-устройства необходимо изменить:
+
+- `android.deviceName` — название устройства.
+- `android.udid` — идентификатор устройства.
+
+Идентификатор можно получить командой:
+
+```powershell
+adb devices
+```
 
 ## Запуск тестов
 
 Все команды выполняются из корневой папки проекта.
 
-### Запуск веб-тестов через Maven
+### 1. Запуск веб-тестов через Maven
 
-    mvn "-Dsurefire.suiteXmlFiles=src/test/resources/testng-web.xml" test
+```powershell
+mvn "-Dsurefire.suiteXmlFiles=src/test/resources/testng-web.xml" test
+```
 
-### Запуск мобильных тестов через Maven
+### 2. Запуск мобильных тестов через Maven
 
-    mvn "-Dsurefire.suiteXmlFiles=src/test/resources/testng-mobile.xml" test
+Перед запуском необходимо включить Android Emulator и Appium Server.
 
-### Запуск всех тестов
+```powershell
+mvn "-Dsurefire.suiteXmlFiles=src/test/resources/testng-mobile.xml" test
+```
 
-При работающем Appium Server и Android Emulator:
+### 3. Запуск всех тестов
 
-    mvn test
+Для запуска полного набора из 10 тестов необходимо, чтобы Android Emulator и Appium Server были запущены.
 
-### Запуск через IntelliJ IDEA
+Выполнить:
+
+```powershell
+mvn clean test
+```
+
+### 4. Запуск через IntelliJ IDEA
 
 1. Открыть проект в IntelliJ IDEA.
 2. Загрузить Maven-зависимости.
-3. Открыть src/test/resources.
-4. Нажать правой кнопкой мыши на testng-web.xml
-   или testng-mobile.xml.
-5. Выбрать Run.
+3. Открыть папку `src/test/resources`.
+4. Выбрать `testng-web.xml` или `testng-mobile.xml`.
+5. Нажать правой кнопкой мыши.
+6. Выбрать Run.
 
 ## Результаты тестирования
 
 Тестирование выполнено на Windows 10 x64.
 
-Дата проверки: 15.12.2026.
+Версия Java: 17.0.12.
+
+Версия Maven: 3.9.16.
+
+Дата последнего контрольного запуска: 15.12.2026.
+
+### Результаты выполнения тестовых наборов
 
 | Набор тестов | Всего | Пройдено | Ошибки | Пропущено |
 |---|---:|---:|---:|---:|
@@ -234,43 +304,60 @@ wikipedia-50624-r-2026-12-11.apk.
 | Mobile | 4 | 4 | 0 | 0 |
 | Итого | 10 | 10 | 0 | 0 |
 
-Результат запуска веб-тестов через Maven:
+### Последний контрольный запуск
 
-    Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
-    BUILD SUCCESS
+Команда:
 
-Результат запуска мобильных тестов через Maven:
+```powershell
+mvn clean test
+```
 
-    Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
-    BUILD SUCCESS
+Результат:
 
-Оба тестовых набора успешно выполнены через
-IntelliJ IDEA, TestNG XML и Maven.
+```text
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+
+BUILD SUCCESS
+
+Total time: 01:29 min
+
+Finished at: 2026-12-15T16:51:32+03:00
+```
+
+Все 10 автоматизированных тестов успешно пройдены.
 
 ## Отчёты о тестировании
 
 После запуска Maven отчёты находятся в папке:
 
-    target/surefire-reports/
+```text
+target/surefire-reports/
+```
+
+В папке формируются отчёты о выполнении тестов в форматах TXT, XML и HTML.
 
 При последующих запусках отчёты могут перезаписываться.
 
 ## Известные особенности
 
-- Мобильные тесты рассчитаны на английский
-  язык интерфейса Wikipedia.
-- Первоначальная настройка Wikipedia должна
-  быть завершена перед запуском тестов.
-- Предупреждения SLF4J, Selenium CDP и Deprecated API
-  не повлияли на успешность проверенных запусков.
+- Мобильные тесты рассчитаны на английский язык интерфейса Wikipedia.
+- Первоначальная настройка приложения Wikipedia должна быть завершена перед запуском тестов.
+- Для мобильных тестов необходимы запущенные Android Emulator и Appium Server.
+- Для веб-тестов используется браузер Google Chrome.
+- Для загрузки ChromeDriver используется WebDriverManager.
+- Предупреждения SLF4J, Selenium CDP и Deprecated API, если появляются, не повлияли на успешность проверенных запусков.
 
 ## Заключение
 
-В рамках проекта реализовано шесть веб-автотестов
-и четыре мобильных автотеста.
+В рамках проекта реализовано 10 автоматизированных UI-тестов:
 
-Использованы паттерн Page Object Model,
-конфигурационный файл, явные ожидания,
-отдельные тестовые наборы и Maven.
+- 6 веб-автотестов с использованием Selenium WebDriver.
+- 4 мобильных автотеста с использованием Appium.
 
-Все 10 автоматизированных тестов успешно пройдены.
+Использованы Java, Maven, TestNG и паттерн Page Object Model.
+
+Реализованы отдельные классы страниц, базовые классы тестирования, конфигурационный файл и отдельные TestNG XML-наборы.
+
+Проведён контрольный запуск всех тестов через Maven.
+
+**Итоговый результат: 10 тестов пройдены, ошибок нет. BUILD SUCCESS.**
