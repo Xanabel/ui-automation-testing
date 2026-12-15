@@ -1,14 +1,11 @@
 package tests.mobile;
 
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
 import pages.mobile.HomePage;
 import pages.mobile.SearchPage;
 import pages.mobile.ArticlePage;
-import utils.ConfigReader;
-
-import java.time.Duration;
 
 public class WikipediaTest extends BaseMobileTest {
 
@@ -29,32 +26,19 @@ public class WikipediaTest extends BaseMobileTest {
         return searchPage;
     }
 
-    @Test(description = "MOB-01. Проверка запуска Wikipedia")
+    @Test(description = "MOB-01. Проверка главного экрана Wikipedia")
     public void checkAppLaunchTest() {
 
-        String expectedPackage =
-                ConfigReader.get("android.appPackage");
+        HomePage homePage = new HomePage(driver);
 
-        WebDriverWait wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(
-                        Long.parseLong(
-                                ConfigReader.get("mobile.timeout"))
-                )
+        Assert.assertTrue(
+                homePage.isHomePageDisplayed(),
+                "Главный экран Wikipedia не отображается"
         );
 
-        String actualPackage = wait.until(d -> {
-
-            String currentPackage = driver.getCurrentPackage();
-
-            return expectedPackage.equals(currentPackage)
-                    ? currentPackage : null;
-        });
-
-        Assert.assertEquals(
-                actualPackage,
-                expectedPackage,
-                "Приложение Wikipedia не запустилось"
+        Assert.assertTrue(
+                homePage.isSearchAvailable(),
+                "Кнопка Search не отображается"
         );
     }
 
